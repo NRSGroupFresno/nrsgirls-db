@@ -26,10 +26,14 @@ export default async function handler(req, res) {
 
   // Validate environment variable
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
-  if (!stripeSecretKey) {
-    console.error('STRIPE_SECRET_KEY is not set in environment variables');
-    return res.status(500).json({
-      error: 'Stripe is not configured. Please set STRIPE_SECRET_KEY environment variable.',
+  if (!stripeSecretKey || stripeSecretKey === 'sk_test_your_stripe_secret_key_here') {
+    // Demo mode - return a mock session for demonstration
+    console.log('Running in demo mode - Stripe not configured');
+    return res.status(200).json({
+      sessionId: 'demo_session_' + Date.now(),
+      url: null,
+      demo: true,
+      message: 'Demo mode: Stripe is not configured. Set STRIPE_SECRET_KEY to enable payments.',
     });
   }
 

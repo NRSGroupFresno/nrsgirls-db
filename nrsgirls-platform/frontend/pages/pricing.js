@@ -27,8 +27,15 @@ export default function Pricing() {
         throw new Error(data.error || 'Failed to create checkout session');
       }
 
-      // In a real app, redirect to Stripe Checkout
-      alert(`Checkout session created: ${data.sessionId}\n\nIn production, this would redirect to Stripe Checkout.`);
+      // Handle demo mode vs production mode
+      if (data.demo) {
+        alert('Demo Mode: Payments are not enabled yet.\n\nTo enable payments, configure Stripe environment variables.');
+      } else if (data.url) {
+        // Redirect to Stripe Checkout in production
+        window.location.href = data.url;
+      } else {
+        alert(`Checkout session created: ${data.sessionId}`);
+      }
     } catch (err) {
       setError(err.message);
     } finally {
